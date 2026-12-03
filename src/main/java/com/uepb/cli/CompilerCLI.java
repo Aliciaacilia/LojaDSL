@@ -3,6 +3,7 @@ package com.uepb.cli;
 import java.io.File;
 import java.util.concurrent.Callable;
 
+import com.uepb.exceptions.SemanticException;
 import com.uepb.interfaces.CompilerEngine;
 
 import picocli.CommandLine.Command;
@@ -30,7 +31,12 @@ public class CompilerCLI implements Callable<Integer>{
 
     @Override
     public Integer call() throws Exception {
-        engine.execute(input, output, verbose);
-        return 0;
+        try {
+            engine.execute(input, output, verbose);
+            return 0;
+        } catch (SemanticException | IllegalArgumentException | ArithmeticException error) {
+            System.err.println(error.getMessage());
+            return 1;
+        }
     }
 }
