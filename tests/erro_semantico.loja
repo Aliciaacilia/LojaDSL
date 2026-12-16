@@ -1,0 +1,5 @@
+//Testa variável não declarada e soma inválida de string com int:
+
+string produto = "cafe";
+int total = produto + 10;
+cobrar(total_nao_declarado);

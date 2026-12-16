@@ -2,3 +2,5 @@
 int qtd = 2
 float preco = 10.5;
 cobrar(preco * qtd);
+
+

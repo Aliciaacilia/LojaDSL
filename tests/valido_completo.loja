@@ -1,0 +1,21 @@
+//Testa variáveis, while, if/else, alerta e cobrar:
+
+int itens = 3;
+int contador = 1;
+float preco_item = 12.5;
+float subtotal = 0.0;
+string aviso = "Promocao ativa para compras acima de 30.0";
+
+while (contador <= itens) {
+    subtotal = subtotal + preco_item;
+    contador = contador + 1;
+}
+
+if (subtotal > 30.0) {
+    alerta(aviso);
+    subtotal = subtotal - 5.0;
+} else {
+    alerta("Sem desconto aplicado");
+}
+
+cobrar(subtotal);

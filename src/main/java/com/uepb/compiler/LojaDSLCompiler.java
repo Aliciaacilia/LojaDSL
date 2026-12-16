@@ -10,6 +10,9 @@ import com.uepb.LojaDSLLexer;
 import com.uepb.LojaDSLParser;
 import com.uepb.gui.GuiVizualizerTask;
 import com.uepb.interfaces.CompilerEngine;
+import com.uepb.interpretador.InterpretadorLojaDSL;
+import com.uepb.semantico.AnalisadorSemantico;
+import com.uepb.semantico.TabelaSimbolos;
 
 public class LojaDSLCompiler implements CompilerEngine {
 
@@ -37,7 +40,16 @@ public class LojaDSLCompiler implements CompilerEngine {
 
         System.out.println("Programa lido com sucesso.");
 
-        // 4. Mostra a árvore quando o programa roda com -v
+        // 4. Análise semântica: tabela de símbolos e checagem de tipos
+        var tabela = new TabelaSimbolos();
+        var semantico = new AnalisadorSemantico(tabela);
+        semantico.visit(arvore);
+        semantico.verificar();
+
+        // 5. Backend / Interpretador: executa a árvore na mesma tabela de símbolos
+        new InterpretadorLojaDSL(tabela).visit(arvore);
+
+        // 6. Mostra a árvore quando o programa roda com -v
         if (verbose) {
             new GuiVizualizerTask(parser, arvore).run();
         }
