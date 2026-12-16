@@ -1,0 +1,9 @@
+// Exemplo simples da LojaDSL
+int qtd = 2;
+float total = qtd * 10.5;
+
+if (total > 20) {
+    alerta("Compra com desconto");
+}
+
+cobrar(total);
