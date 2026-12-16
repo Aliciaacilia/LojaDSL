@@ -10,7 +10,7 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 @Command(name = "compilador-antlr", mixinStandardHelpOptions = true, version = "1.0",
-    description = "Compila arquivos da linguagem Expr usando ANTLR4"
+     description = "Compila arquivos da linguagem LojaDSL usando ANTLR4"
 )
 public class CompilerCLI implements Callable<Integer>{
 
