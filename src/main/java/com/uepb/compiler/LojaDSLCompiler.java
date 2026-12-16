@@ -19,16 +19,21 @@ public class LojaDSLCompiler implements CompilerEngine {
         var texto = CharStreams.fromPath(input.toPath());
 
         // 2. Análise léxica: separa o texto em tokens
+        var errosLexicos = new ErroListener("léxico");
         var lexer = new LojaDSLLexer(texto);
+        lexer.removeErrorListeners();
+        lexer.addErrorListener(errosLexicos);
         var tokens = new CommonTokenStream(lexer);
+        tokens.fill();
+        errosLexicos.verificar();
 
         // 3. Análise sintática: confere a estrutura e monta a árvore
+        var errosSintaticos = new ErroListener("sintático");
         var parser = new LojaDSLParser(tokens);
+        parser.removeErrorListeners();
+        parser.addErrorListener(errosSintaticos);
         var arvore = parser.programa();
-
-        if (parser.getNumberOfSyntaxErrors() > 0) {
-            throw new IllegalArgumentException("Programa com erro de sintaxe.");
-        }
+        errosSintaticos.verificar();
 
         System.out.println("Programa lido com sucesso.");
 

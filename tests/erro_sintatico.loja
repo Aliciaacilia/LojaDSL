@@ -1,0 +1,4 @@
+// Erro sintatico: falta o ponto e virgula na linha 2
+int qtd = 2
+float preco = 10.5;
+cobrar(preco * qtd);

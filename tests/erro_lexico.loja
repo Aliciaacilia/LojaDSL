@@ -1,0 +1,4 @@
+// Erro lexico: o simbolo @ nao existe na LojaDSL
+int qtd = 2;
+float preco = 10.5 @;
+cobrar(preco);
