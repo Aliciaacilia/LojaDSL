@@ -1,9 +1,29 @@
-# 📚 ANTLR4 Compiler Shell
+# LojaDSL
 
-Este é um projeto base para a disciplina de Compiladores, desenvolvido em Java utilizando o ecossistema Maven. O projeto integra o ANTLR4 para análise léxica e sintática, o Picocli para uma interface de linha de comando robusta e uma interface gráfica customizada para inspeção de árvores sintáticas (Parse Trees).
+Interpretador para uma linguagem simples de frente de caixa e regras de venda.
 
-## Executar projeto
+Projeto 02 da disciplina de Compiladores, UEPB.
+
+**Equipe:** Alícia Mendes do Nascimento e Laryssa Rebeca de Almeida 
+
+## Tecnologias
+
+Java 21, Maven, ANTLR4 e Picocli.
+
+## Como compilar
+
+Linux ou Codespace:
 
 ```bash
-./mvnw clean package && java -jar target/compiler.jar -v true -i example.expr
+./mvnw clean package
 ```
+
+Windows:
+
+```bash
+.\mvnw.cmd clean package
+```
+
+## Créditos
+
+Feito a partir do template [antlr4_java_template](https://github.com/tiduswr/antlr4_java_template).
